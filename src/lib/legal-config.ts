@@ -10,9 +10,9 @@ export const legalConfig = {
     physicalAddress: "92 Halsnoer Cresent, Sonheuwel, Mbombela 1207",
     country: "South Africa",
     website: "https://www.novadigital.co.za",
-    email: "hello@novadigital.co.za",
+    email: "info@jakkallasdigital.co.za",
     phone: "+27 66 270 0293",
-    privacyEmail: "hello@novadigital.co.za",
+    privacyEmail: "info@jakkallasdigital.co.za",
     informationOfficer: "Jacques Nel",
   },
   footer: {

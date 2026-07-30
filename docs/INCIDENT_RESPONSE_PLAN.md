@@ -67,7 +67,7 @@ Notification should include:
 
 ## Contact Points
 
-- **Security reports:** hello@novadigital.co.za
+- **Security reports:** info@jakkallasdigital.co.za
 - **Information Regulator (SA):** https://www.justice.gov.za/inforeg/
 
 ## Important

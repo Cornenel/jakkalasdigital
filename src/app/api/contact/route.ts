@@ -1,15 +1,13 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
-import { siteConfig } from "@/lib/site-config";
 import { contactFormSchema, consentRecordSchema } from "@/lib/validation";
 import {
-  escapeHtml,
   sanitizeString,
   getClientIp,
   getUserAgent,
 } from "@/lib/security";
 import { rateLimit } from "@/lib/rate-limit";
 import { saveConsentRecord } from "@/lib/consent-storage";
+import { isMailConfigured, sendContactEmail } from "@/lib/mail";
 
 export async function POST(request: Request) {
   try {
@@ -61,6 +59,8 @@ export async function POST(request: Request) {
     const safePhone = sanitizeString(phone, 20);
     const safeMessage = sanitizeString(message, 5000);
     const safeService = sanitizeString(service, 100);
+    const safeFormType = sanitizeString(formType || "contact", 100);
+    const safeSourcePage = sanitizeString(sourcePage || "/contact", 500);
 
     const consentRecord = {
       name: safeName,
@@ -70,8 +70,8 @@ export async function POST(request: Request) {
       message: safeMessage,
       privacyConsent,
       marketingConsent: marketingConsent ?? false,
-      sourcePage: sanitizeString(sourcePage || "/contact", 500),
-      formType: sanitizeString(formType || "contact", 100),
+      sourcePage: safeSourcePage,
+      formType: safeFormType,
       userAgent: getUserAgent(request),
       ipAddress: ip !== "unknown" ? ip : undefined,
       timestamp: new Date().toISOString(),
@@ -82,35 +82,43 @@ export async function POST(request: Request) {
       await saveConsentRecord(consentParsed.data);
     }
 
-    if (process.env.RESEND_API_KEY) {
-      const resend = new Resend(process.env.RESEND_API_KEY);
+    if (!isMailConfigured()) {
+      console.error("SMTP is not configured (SMTP_HOST, SMTP_USER, SMTP_PASS)");
+      return NextResponse.json(
+        {
+          error:
+            "Contact form is not configured yet. Please email or WhatsApp us directly.",
+        },
+        { status: 503 }
+      );
+    }
 
-      await resend.emails.send({
-        from:
-          process.env.RESEND_FROM_EMAIL ||
-          "Jakkallas Digital <onboarding@resend.dev>",
-        to: process.env.CONTACT_EMAIL || siteConfig.contact.email,
-        replyTo: safeEmail,
-        subject: `[${escapeHtml(sanitizeString(formType || "contact", 100))}] New Enquiry from ${safeBusiness}`,
-        html: `
-          <h2>New Form Submission</h2>
-          <p><strong>Form Type:</strong> ${escapeHtml(sanitizeString(formType || "contact", 100))}</p>
-          <p><strong>Name:</strong> ${escapeHtml(safeName)}</p>
-          <p><strong>Business:</strong> ${escapeHtml(safeBusiness)}</p>
-          <p><strong>Email:</strong> ${escapeHtml(safeEmail)}</p>
-          <p><strong>Phone:</strong> ${escapeHtml(safePhone)}</p>
-          <p><strong>Service:</strong> ${escapeHtml(safeService)}</p>
-          ${location ? `<p><strong>Location:</strong> ${escapeHtml(sanitizeString(location, 150))}</p>` : ""}
-          ${industry ? `<p><strong>Industry:</strong> ${escapeHtml(sanitizeString(industry, 150))}</p>` : ""}
-          ${websiteUrl ? `<p><strong>Website:</strong> ${escapeHtml(sanitizeString(websiteUrl, 500))}</p>` : ""}
-          ${mainChallenge ? `<p><strong>Main Challenge:</strong> ${escapeHtml(sanitizeString(mainChallenge, 1000))}</p>` : ""}
-          <p><strong>Privacy Consent:</strong> Yes</p>
-          <p><strong>Marketing Consent:</strong> ${marketingConsent ? "Yes" : "No"}</p>
-          <p><strong>Source:</strong> ${escapeHtml(sourcePage || "/contact")}</p>
-          <p><strong>Message:</strong></p>
-          <p>${escapeHtml(safeMessage).replace(/\n/g, "<br>")}</p>
-        `,
-      });
+    const sent = await sendContactEmail({
+      formType: safeFormType,
+      name: safeName,
+      businessName: safeBusiness,
+      email: safeEmail,
+      phone: safePhone,
+      service: safeService,
+      message: safeMessage,
+      location: location ? sanitizeString(location, 150) : undefined,
+      industry: industry ? sanitizeString(industry, 150) : undefined,
+      websiteUrl: websiteUrl ? sanitizeString(websiteUrl, 500) : undefined,
+      mainChallenge: mainChallenge
+        ? sanitizeString(mainChallenge, 1000)
+        : undefined,
+      marketingConsent: marketingConsent ?? false,
+      sourcePage: safeSourcePage,
+    });
+
+    if (!sent) {
+      return NextResponse.json(
+        {
+          error:
+            "Failed to send message. Please try again or contact us directly.",
+        },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({ success: true });

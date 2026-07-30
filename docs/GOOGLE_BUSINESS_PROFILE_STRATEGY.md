@@ -52,7 +52,7 @@ Jakkallas Digital is the digital growth partner for service businesses in Mpumal
 > Thank you, [Name]! It was a pleasure helping [Business Name] grow online. We're committed to delivering real results for service businesses across Mpumalanga and Limpopo.
 
 **Constructive feedback:**
-> Thank you for your feedback, [Name]. We take this seriously and would like to discuss how we can improve. Please contact us at hello@novadigital.co.za.
+> Thank you for your feedback, [Name]. We take this seriously and would like to discuss how we can improve. Please contact us at info@jakkallasdigital.co.za.
 
 ## Citation Strategy
 
@@ -79,7 +79,7 @@ Ensure identical NAP across all citations:
 - **Name:** Jakkallas Digital
 - **Legal:** Jakkallas Co (Pty) Ltd trading as Jakkallas Digital
 - **Phone:** +27 66 270 0293
-- **Email:** hello@novadigital.co.za
+- **Email:** info@jakkallasdigital.co.za
 - **Address:** 92 Halsnoer Cresent, Sonheuwel, Mbombela 1207
 - **Website:** https://www.novadigital.co.za
 

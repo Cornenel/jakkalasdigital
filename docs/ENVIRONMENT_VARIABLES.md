@@ -1,15 +1,24 @@
 # Environment Variables — Jakkallas Digital
 
-**Last Updated:** 23 June 2026
+**Last Updated:** 30 July 2026
 
 ## Required for Production
 
 | Variable | Description | Client-Side |
 |----------|-------------|-------------|
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL | Yes |
-| `RESEND_API_KEY` | Resend API key for email | No |
-| `RESEND_FROM_EMAIL` | Verified sender address | No |
-| `CONTACT_EMAIL` | Recipient for form submissions | No |
+| `SMTP_HOST` | Mail server hostname from your email host | No |
+| `SMTP_PORT` | Usually `587` (TLS) or `465` (SSL) | No |
+| `SMTP_USER` | Mailbox used to send, e.g. `info@jakkallasdigital.co.za` | No |
+| `SMTP_PASS` | Mailbox password | No |
+| `CONTACT_EMAIL` | Inbox for form submissions (defaults to `SMTP_USER`) | No |
+
+## Optional — SMTP
+
+| Variable | Description |
+|----------|-------------|
+| `SMTP_SECURE` | Set to `true` for port 465; `false` for 587 |
+| `SMTP_FROM_NAME` | Display name in the From field (default: Jakkallas Digital) |
 
 ## Optional — Analytics (Consent-Gated)
 
@@ -25,22 +34,22 @@ These are exposed as `NEXT_PUBLIC_*` but scripts only load after user consent.
 ## Security Notes
 
 - Never commit `.env` or `.env.local` to version control
-- Rotate API keys if exposed
-- `RESEND_API_KEY` must only be used server-side
+- Rotate SMTP credentials if exposed
+- SMTP variables must only be used server-side
 - Analytics IDs in `NEXT_PUBLIC_*` are visible in browser — this is expected; loading is consent-gated
 
 ## Local Development
 
 ```bash
 cp .env.example .env.local
-# Edit values
+# Add your SMTP details from your email hosting provider
 npm run dev
 ```
 
-Without `RESEND_API_KEY`, contact forms will still validate and save consent records but will not send emails.
+Without SMTP configured, contact forms will validate and save consent records but will not send emails.
 
 ## Vercel Setup
 
 1. Project Settings → Environment Variables
-2. Add all required variables for Production
-3. Optionally add Preview environment variables for staging
+2. Add all required SMTP variables for Production
+3. Redeploy after saving

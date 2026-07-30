@@ -7,9 +7,8 @@
 Set in Vercel (or hosting platform):
 
 - [ ] `NEXT_PUBLIC_SITE_URL=https://www.novadigital.co.za`
-- [ ] `RESEND_API_KEY`
-- [ ] `RESEND_FROM_EMAIL`
-- [ ] `CONTACT_EMAIL`
+- [ ] `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
+- [ ] `CONTACT_EMAIL=info@jakkallasdigital.co.za`
 - [ ] `NEXT_PUBLIC_GA_MEASUREMENT_ID` (optional, consent-gated)
 - [ ] `NEXT_PUBLIC_GTM_ID` (optional, consent-gated)
 - [ ] `NEXT_PUBLIC_META_PIXEL_ID` (optional, consent-gated)
@@ -34,7 +33,7 @@ Set in Vercel (or hosting platform):
 ## Build & Test
 
 - [ ] `npm run build` succeeds
-- [ ] Contact form sends email via Resend
+- [ ] Contact form sends email via SMTP (Nodemailer)
 - [ ] Consent records saved to storage
 - [ ] Cookie banner appears on first visit
 - [ ] Analytics scripts do NOT load before consent
