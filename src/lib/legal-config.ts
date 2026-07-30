@@ -9,7 +9,7 @@ export const legalConfig = {
     vatNumber: "[Insert VAT Number if applicable]",
     physicalAddress: "92 Halsnoer Cresent, Sonheuwel, Mbombela 1207",
     country: "South Africa",
-    website: "https://www.novadigital.co.za",
+    website: "https://www.jakkallasdigital.co.za",
     email: "info@jakkallasdigital.co.za",
     phone: "+27 66 270 0293",
     privacyEmail: "info@jakkallasdigital.co.za",

@@ -38,7 +38,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "1. Introduction",
         content: [
-          `This Privacy Policy explains how ${entity} ("we", "us", "our") collects, uses, stores, shares, and protects personal information when you visit www.novadigital.co.za, contact us, request services, or otherwise interact with Jakkallas Digital.`,
+          `This Privacy Policy explains how ${entity} ("we", "us", "our") collects, uses, stores, shares, and protects personal information when you visit www.jakkallasdigital.co.za, contact us, request services, or otherwise interact with Jakkallas Digital.`,
           "We are committed to processing personal information lawfully, fairly, and in a transparent manner in accordance with the Protection of Personal Information Act, 4 of 2013 (POPIA) and other applicable South African laws.",
           legalConfig.disclaimers.compliance,
         ],
@@ -315,7 +315,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "2. How We Use Cookies",
         content: [
-          `${entity} uses cookies and similar technologies on www.novadigital.co.za.`,
+          `${entity} uses cookies and similar technologies on www.jakkallasdigital.co.za.`,
           "Non-essential cookies are disabled until you provide consent through our cookie banner or preferences centre.",
         ],
       },
@@ -393,7 +393,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
     title: "Website Terms of Use",
     description: "Terms governing use of the Jakkallas Digital website under South African law including ECTA.",
     sections: [
-      { title: "1. Acceptance", content: [`By accessing www.novadigital.co.za, you agree to these Website Terms of Use and our related policies. The website is operated by ${entity}.`] },
+      { title: "1. Acceptance", content: [`By accessing www.jakkallasdigital.co.za, you agree to these Website Terms of Use and our related policies. The website is operated by ${entity}.`] },
       { title: "2. Electronic Communications (ECTA)", content: ["In accordance with the Electronic Communications and Transactions Act, 25 of 2002 (ECTA), you consent to receive communications from us electronically when you submit forms or contact us through the website."] },
       { title: "3. Permitted Use", content: ["You may use this website for lawful purposes related to learning about and engaging with Jakkallas Digital services."] },
       { title: "4. Prohibited Use", content: ["You may not:"], list: ["Use the website for unlawful purposes", "Attempt unauthorised access to systems or data", "Introduce malware or harmful code", "Scrape or harvest data without permission", "Impersonate Jakkallas Digital or any person", "Interfere with website security or performance"] },
@@ -440,7 +440,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
     title: "Accessibility Statement",
     description: "Accessibility commitment and WCAG 2.2 AA-focused improvements for the Jakkallas Digital website.",
     sections: [
-      { title: "1. Our Commitment", content: [`${entity} is committed to making www.novadigital.co.za accessible to the widest possible audience, including people with disabilities.`] },
+      { title: "1. Our Commitment", content: [`${entity} is committed to making www.jakkallasdigital.co.za accessible to the widest possible audience, including people with disabilities.`] },
       { title: "2. Standards", content: ["We aim to conform to Web Content Accessibility Guidelines (WCAG) 2.2 Level AA where reasonably practicable."] },
       { title: "3. Measures Implemented", content: ["Our website includes:"], list: ["Semantic HTML structure", "Keyboard navigable menus and forms", "Visible focus indicators", "Skip-to-content link", "ARIA labels on interactive elements", "Form labels and error messaging", "Sufficient colour contrast in the design system", "Reduced motion support via prefers-reduced-motion", "Responsive layout for multiple devices", "Alt text on meaningful images"] },
       { title: "4. Known Limitations", content: ["Some third-party embedded content may not fully meet accessibility standards. We review integrations and aim to select accessible tools where possible."] },

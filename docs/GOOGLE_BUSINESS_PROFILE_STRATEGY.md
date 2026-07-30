@@ -81,7 +81,7 @@ Ensure identical NAP across all citations:
 - **Phone:** +27 66 270 0293
 - **Email:** info@jakkallasdigital.co.za
 - **Address:** 92 Halsnoer Cresent, Sonheuwel, Mbombela 1207
-- **Website:** https://www.novadigital.co.za
+- **Website:** https://www.jakkallasdigital.co.za
 
 ## Photo Upload Strategy
 

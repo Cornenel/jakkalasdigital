@@ -5,7 +5,10 @@ export const siteConfig = {
   tagline: "Websites That Bring You Customers",
   description:
     "Jakkallas Digital helps South African service businesses generate more leads through high-converting websites, SEO, Google Business optimisation, hosting, automation, CRM integration, and AI-powered systems.",
-  url: "https://www.novadigital.co.za",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.jakkallasdigital.co.za").replace(
+    /\/$/,
+    ""
+  ),
   ogImage: "/og-image.png",
   coreMessage:
     "We don't just build websites. We build digital systems that generate leads and grow businesses.",
